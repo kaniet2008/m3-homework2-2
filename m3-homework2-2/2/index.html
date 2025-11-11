@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Галерея картин</title>
+</head>
+<body>
+  <h2>Добавить картину</h2>
+
+  <form id="artForm">
+    <input type="file" id="artFile" accept="image/*" required><br>
+    <input type="text" id="artName" placeholder="Название картины" required><br>
+    <input type="number" id="artYear" placeholder="Год" required><br>
+    <button type="submit">Добавить в галерею</button>
+  </form>
+
+  <div id="gallery"></div>
+
+  <script>
+    const artForm = document.getElementById('artForm');
+    const gallery = document.getElementById('gallery');
+
+    artForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const fileInput = document.getElementById('artFile');
+      const name = document.getElementById('artName').value;
+      const year = document.getElementById('artYear').value;
+
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+
+      reader.onload = function (e) {
+        const img = document.createElement('img');
+        img.src = e.target.result;
+        img.style.width = '200px';
+        img.style.display = 'block';
+        img.style.marginBottom = '5px';
+
+        const caption = document.createElement('p');
+        caption.textContent = `${name} (${year})`;
+
+        const div = document.createElement('div');
+        div.style.border = '1px solid #ccc';
+        div.style.padding = '10px';
+        div.style.margin = '10px';
+        div.style.display = 'inline-block';
+        div.appendChild(img);
+        div.appendChild(caption);
+
+        gallery.appendChild(div);
+      };
+
+      reader.readAsDataURL(file);
+
+      artForm.reset();
+    });
+  </script>
+</body>
+</html>
